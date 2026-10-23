@@ -9,7 +9,8 @@
 \end{enumerate}
 称$R$在加法、乘法下构成环. 若环$R$满足乘法交换律: $xy=yx, \forall x,y \in R$, 称为交换环. 若环$R$中存在乘法单位元, 即存在$1\in R$, $\forall x \in R$, $1x=x=x1$, 称为单位环. 
 \end{dfn}
-\par 仅包含一个元素的环称为平凡环. 
+\par 可以验证$\forall x\in R: 0x=x0=0$. 例如, $0x+0x=(0+0)x=0x$, 故$0x=0$. 此外由$(-1)x+x=(-1+1)x=0$, $(-1)x=-x$. 
+\par 若$0=1$, 则环仅包含一个元素, 称为平凡环. 
 
 
 \begin{dfn} \textbf{零因子} Zero Divisor \\
@@ -23,6 +24,7 @@
 \begin{dfn} \textbf{可逆元，单位群} Invertible Element, Unit Group \\
 设$R$是单位环, $u\in R$. 若存在$v\in R$, $vu=uv=1$, 称$v$是$u$的乘法逆元, $u$是一个可逆元. $R$的可逆元集合在乘法下构成群, 称为$R$的单位群$R^\times$. 
 \end{dfn}
+零因子不是可逆元. 若$a,x\in R$, $x\neq 0$, $ax=0$, 假设$a^{-1}$存在, 则$x=(a^{-1}a)x=a^{-1}(ax)=0$矛盾. 
 
 \begin{dfn} \textbf{子环} Subring\\
 设$R$是环, $S$是$R$的非空子集, 若$S$在$R$上的加法和乘法下也构成环, 则称$S$是环$R$的子环.

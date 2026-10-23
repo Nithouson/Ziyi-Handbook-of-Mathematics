@@ -9,11 +9,16 @@
 \par 再考虑$n<0$的情形, 设$-n=mq+r$, $0\le r<q$. 若$r=0$, 则$n=-mq+0$; 否则$1\le r<q$, $n=-mq-r=-(m+1)q+q-r$, 满足$0<q-r<q$. 
 \par 唯一性: 设$n=mq+r=m'q+r'$, $0\le r,r'<q$. 断言$m=m'$, 此时有$r=r'$. 若不然, 不妨设$m'>m$, 此时$r-r'=(m'-m)q\ge q$, 但$r-r'\le r<q$, 矛盾. 
 \end{proof}
+令Euclid函数$f(n)=|n|$, 知$\mathbb{Z}$是Euclid整环. 事实上, $q>0$的情形已经得证, 若$q<0$, 由带余除法有$n=m(-q)+r$, $|r|<-q=|q|$仍成立. 
+
+在Euclid整环$\mathbb{Z}$上, 单位群$\mathbb{Z}^\times =\{1,-1\}$; $x,y$相伴当且仅当$|x|=|y|$. 对非负整数$a,b$, 约定其最大公因数为其在$\mathbb{Z}$上的最大公因子中的非负整数, 记作$(a,b)$. 对正整数$n\ge 2$, 若$n$是$\mathbb{Z}$上的不可约元, 称$n$为素数; 否则称$n$为合数. 正整数$n$的唯一因子分解称为素因数分解, 其中每个不可约元为素数. 
 
 \begin{dfn} \textbf{奇数, 偶数} Odd/Even Numbers\\
 设$n\in \mathbb{Z}$, 若存在$k\in \mathbb{Z}$, $n=2k+1$, 称$n$是奇数; 若存在$k\in \mathbb{Z}$, $n=2k$, 称$n$是偶数. 
 \end{dfn}
 由带余除法, 任一整数或者是奇数, 或者是偶数, 且不能同时是奇数和偶数. 
+
+2是素数中唯一的偶数. 
 
 \begin{pro} \textbf{正整数集上的Möbius反演}\\
 考虑$\mathbb{Z}_+$在整除关系下构成的偏序集. 设$f: \mathbb{Z}_+ \to \mathbb{R}$, $g: \mathbb{Z}_+ \to \mathbb{R}$, 满足
@@ -61,6 +66,19 @@
 \end{proof}
 
 \section{剩余类}
+
+设$n\ge 2$为正整数, 商环$\mathbb{Z}/n\mathbb{Z}$是交换单位环, 称为模$n$的剩余类环. 
+
+\begin{pro} \textbf{剩余类环的单位群}\\
+设$n\ge 2$为正整数, $\mathbb{Z}/n\mathbb{Z}$的单位群为
+\begin{equation}
+    (\mathbb{Z}/n\mathbb{Z})^\times = \{a + n\mathbb{Z} \vert (a, n)=1\}
+\end{equation}
+\end{pro}
+\begin{proof}
+设整数$0\le a<n$. 当$(a,n)=1$, 由$\mathbb{Z}$是Euclid整环, 存在$r,s\in \mathbb{Z}$, $ra+sn=1$, 从而$r+n\mathbb{Z}=(a+n\mathbb{Z})^{-1}$. 当$(a,n)=d$, $d>1$, 则$a \cdot \frac{n}{d} = n \cdot \frac{a}{d} \equiv 0 \mod n$, 即$a+n\mathbb{Z}$是零因子, 故不可逆. 
+\end{proof}
+上述命题表明, 当$n$为素数, $\mathbb{Z}/n\mathbb{Z}$是域; 当$n$为合数, $\mathbb{Z}/n\mathbb{Z}$不是整环.  
 
 \begin{thm} \textbf{Wilson定理}\\
 设$p$是素数, 

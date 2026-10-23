@@ -3,7 +3,14 @@
 \begin{dfn} \textbf{域} Field\\
 设$F$为非平凡的交换单位环, 且对任意$x\in F-\{0\}$, 存在乘法逆元$x^{-1}\in F$, 满足$xx^{-1}=1$, 则称$F$在加法和乘法下构成域. 
 \end{dfn}
-\par 设$F$是域, 则$F-\{0\}$在乘法下构成交换群. 设$x, y\in F$, 则$xy=0 \land x\neq 0\Rightarrow y=x^{-1}xy=0$, 因此$F$不存在非零的零因子, 故域是整环. 
+\par 设$F$是域, 则$F-\{0\}$在乘法下构成交换群. 
+
+\begin{pro} \textbf{域是Euclid整环}\\
+设$F$是域, 则$F$是Euclid整环. 
+\end{pro}
+\begin{proof}
+设$x, y\in F$, 则$xy=0 \land x\neq 0\Rightarrow y=x^{-1}xy=0$, 故$F$是整环. 当$a,b\in F$, $b\neq 0$, 取$q=a^{-1}$, $r=0$即有$a=bq+r$成立. 故$F$是Euclid整环. 
+\end{proof}
 
 \begin{dfn} \textbf{域的特征} Characteristic\\
 设$F$是域, $F$作为加法群时, 若1的阶为有限, 称其为$F$的特征; 否则称$F$的特征为0. 记作$\operatorname{char} F$.
@@ -197,6 +204,10 @@ WIP
 
 
 \section{域的例子}
+
+\subsection{有限域}
+
+
 
 \section*{阅读材料}
 
