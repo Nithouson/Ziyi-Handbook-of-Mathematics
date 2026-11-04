@@ -59,6 +59,69 @@ k+l &\le |E \cup A_{j_1} \cup \dots \cup A_{j_l}| = |E \cup (A_{j_1}-E) \cup \do
 从而结论成立. 
 \end{proof}
 
+\section{区组设计}
+
+\begin{dfn}\textbf{$t$-设计, 平衡区组设计} $t$-design, Balanced Block Design\\
+设$t$为正整数, $X$为有限集, $|X|=v$, $\mathcal{B}=(B_1,\dots,B_b)$是$X$的一列非空子集, 满足$|B_i|=k$, $i=1,\dots,b$, 其中$v\ge k\ge t$. 若对$X$的任意$t$元子集$S$, $B_1, \dots, B_b$中恰好有$\lambda$个集合包含$S$, 称$(X,\mathcal{B})$是一个$t$-设计或$t$-$(v,k,\lambda)$设计. 2-设计称为平衡区组设计.  $B_1,\dots,B_b$称为区组, $\lambda$称为指数. 
+\end{dfn}
+满足$k=v$的平衡区组设计称为完全的, 否则称为不完全的. 不完全的平衡区组设计(balanced incomplete block design)简称BIBD. 
+
+\begin{pro}\textbf{BIBD中元素出现次数相等}\\
+设$X$为有限集, $|X|=v$, $\mathcal{B}=(B_1,\dots,B_b)$, $(X, \mathcal{B})$是平衡区组设计, 其区组大小为$k$, 指数为$\lambda$, 则对任意$x\in X$, 包含$x$的区组个数为
+\begin{equation}
+    r = \frac{\lambda(v-1)}{k-1}
+\end{equation}
+\end{pro}
+\begin{proof}
+计数包含$x$的元素对在$\mathcal{B}$中的出现次数, 知$\lambda(v-1)=r(k-1)$. 
+\end{proof}
+
+设$X=\{x_1,\dots,x_v\}$, 定义平衡区组设计的关联矩阵$A\in \{0,1\}^{b\times v}$, $A[i,j]=1$当且仅当$x_j \in B_i$. $A$的每行之和为$k$, 每列之和为$r$. 故$bk=vr$. 
+
+\begin{pro}\textbf{BIBD中区组数不小于元素数}Fisher's Inequality\\
+设$X$为有限集, $|X|=v$, $\mathcal{B}=(B_1,\dots,B_b)$, $(X, \mathcal{B})$是不完全平衡区组设计, 则$b\ge v$. 
+\end{pro}
+\begin{proof}
+设$\mathcal{B}$的关联矩阵为$A\in \{0,1\}^{b\times v}$, 则
+\begin{equation}
+    A^{\mathrm{T}}A=
+    \left[\begin{array}{cccc}
+    r&\lambda&\cdots&\lambda\\
+    \lambda&r&\cdots&\lambda\\
+    \vdots&\vdots&\ddots&\vdots\\
+    \lambda&\lambda&\cdots&r
+    \end{array}\right]
+\end{equation}
+$\det A^{\mathrm{T}}A = (r-\lambda)^{v-1}(r+(v-1)\lambda)$. 由$k<v$, $r=\frac{\lambda(v-1)}{k-1}>\lambda$, 因此$A^{\mathrm{T}}A$满秩, $v = \operatorname{rank} A^{\mathrm{T}}A \le \operatorname{rank} A \le b$. 
+\end{proof}
+
+当$b=v$, 称不完全平衡区组设计是对称的, 简称SBIBD (Symmetric BIBD). 此时有$k=r$. 
+
+\begin{pro}\textbf{从起始区组构造SBIBD}\\
+设$B\subseteq \mathbb{Z}/v\mathbb{Z}$, $|B|=k$, $2\le k < v$, 函数$m: B\times B \to \mathbb{Z}/v\mathbb{Z}$定义为$m(x,y)=x-y$. 若存在正整数$\lambda$, 使得对任意$0<j<v$, $|m^{-1}(\{j\})|=\lambda$, 令
+\begin{equation}
+    \mathcal{B}=(B, B+1, \dots, B+v-1)
+\end{equation}
+则$(\mathbb{Z}/v\mathbb{Z},\mathcal{B})$是指数为$\lambda$的对称不完全平衡区组设计, 其中$B+j$定义为$\{x+j\vert x\in B\}$. 
+\end{pro}
+\begin{proof}
+由于$m(x,y)=0 \iff x=y$, 知$\lambda=\frac{k(k-1)}{v-1}$. 给定不相等的$p, q$, 若$p, q\in B+j$, 则存在$x,y\in B$, $p=x+j$, $q=y+j$, 知$x-y=p-q$. 由条件, 满足$x-y=p-q$的解$(x,y)$恰有$\lambda$个, 因此对应的$j=p-x$也有$\lambda$个. 这一平衡区组设计显然是不完全且对称的. 
+\end{proof}
+
+\subsection{Steiner三元系}
+
+2-$(v,3,1)$设计称为Steiner三元系. 此时有$r=\frac{v-1}{2}$, $b=\frac{v(v-1)}{6}$, 知$v\equiv 1,3 \mod 6$. 
+
+\begin{pro}\textbf{构造笛卡尔积的Steiner三元系}\\
+设$v$元集合、$w$元集合上的Steiner三元系存在, 则$vw$元集合上的Steiner三元系存在. 
+\end{pro}
+\begin{proof}
+设$X=\{a_i\}_{i=1}^v$, $Y=\{b_i\}_{i=1}^w$, $(X,\mathcal{B}_1), (Y,\mathcal{B}_2)$是Steiner三元系. 记$c_{ij}=(a_i, b_j)$, 设$X\times Y$的三元子集$B=\{c_{ir}, c_{js},c_{kt}\}$是$\mathcal{B}$的一个区组当且仅当: (i) $r=s=t$, $\{a_i, a_j, a_k\}$在$\mathcal{B}_1$中; (ii) $i=j=k$, $\{b_r, b_s, b_t\}$在$\mathcal{B}_2$中; (iii) $i,j,k$互不相等, $r,s,t$互不相等, $\{a_i, a_j, a_k\}$在$\mathcal{B}_1$中, $\{b_r, b_s, b_t\}$在$\mathcal{B}_2$中. 
+
+往证任一对不同元素$c_{ir}, c_{js}$恰包含在一个区组中. (i)若$i\neq j$, $r=s$, 则$\mathcal{B}_1$存在唯一的区组$\{a_i, a_j, a_k\}$同时包含$a_i,a_j$, 知$\{c_{ir}, c_{jr},c_{kr}\}$是包含$c_{ir}, c_{jr}$的唯一区组. (ii)若$i=j$, $r\neq s$, 则$\mathcal{B}_2$存在唯一的区组$\{b_r, b_s, b_t\}$同时包含$b_r,b_s$, 知$\{c_{ir}, c_{is},c_{it}\}$是包含$c_{ir}, c_{is}$的唯一区组. (iii)若$i\neq j$, $r\neq s$, 则$\mathcal{B}_1$存在唯一的区组$\{a_i, a_j, a_k\}$同时包含$a_i,a_j$, $\mathcal{B}_2$存在唯一的区组$\{b_r, b_s, b_t\}$同时包含$b_r,b_s$, 知$\{c_{ir}, c_{js},c_{kt}\}$是包含$c_{ir}, c_{js}$的唯一区组. 
+\end{proof}
+
+
 \section{典型问题}
 
 \subsection{拉丁方}
@@ -132,9 +195,35 @@ $c\leftarrow k$\;
 (1) 证明$\mathcal{A}$存在一个包含$x$的相异代表系. (2) 举例说明, 当$n\ge 2$时, 不一定存在$\mathcal{A}$的相异代表系使得$x$是$A_1$的代表元. (3) 若对任意$1\le k \le n$及两两不同的$i_1,\dots,i_k \in \{1,2,\dots,n\}$, $|A_{i_1} \cup \dots \cup A_{i_k}| \ge k+1$, 证明存在$\mathcal{A}$的相异代表系使得$x$是$A_1$的代表元.
 
 \stepcounter{probdes}
-\par \textbf{\theprobdes .} (\textbf{稳定婚姻问题}) 设有$n$位男士$m_1,\dots,m_n$和$n$位女士$w_1,\dots,w_n$, 矩阵$A=(a_{ij})$每行为$1,\dots,n$的排列, $a_{ij}$表示对$w_i$而言, $m_j$在男士中的好感度排序; 矩阵$B=(b_{ij})$每列为$1,\dots,n$的排列, $b_{ij}$表示对$m_j$而言, $w_i$在女士中的好感度排序. 考虑将男士和女士配对为$n$对夫妇的方式, 若存在$w_i,m_j$, 使得$w_i$对$m_j$的好感超过其丈夫, $m_j$对$w_i$的好感超过其妻子, 称这个配对方式为不稳定婚姻; 否则称为稳定婚姻. 证明:
-\par (1) 对任意的好感度矩阵$A,B$, 延迟认可算法（算法\ref{alg:stable_marriage}, 又称Gale-Shapley算法）给出一个稳定婚姻. 
-\par (2) 对特定男士或女士, 称一位异性是可行伴侣, 如果存在一个稳定婚姻使他们配对. 证明: 对于延迟认可算法给出的稳定婚姻中，若$w_i, m_j$配对，则$w_i$对$m_j$的好感度是$w_i$可行伴侣中最高的; $m_j$对$w_i$的好感度是$m_j$可行伴侣中最低的. (若算法改为男士向女士求婚，则结论相反. )
+\par \textbf{\theprobdes .} (\textbf{可解Steiner三元系}) 设$|X|=v$, 称Steiner三元系$(X, \mathcal{B})$是可解的, 如果存在集合分划$\mathcal{B}=\mathcal{B}_1 \cup \dots \cup \mathcal{B}_r$, 每个$\mathcal{B}_i$是$X$的集合分划. 证明: (1) 可解Steiner三元系存在的必要条件是$v\equiv 3 \mod 6$. (2*) 上述条件也是充分的. 
+
+\stepcounter{probdes}
+\par \textbf{\theprobdes .} (\textbf{拉丁方的存在性}) 对任意$n\ge 2$, 构造一个$n$阶拉丁方. 
+
+\stepcounter{probdes}
+\par \textbf{\theprobdes .} \cite{IC} (1) 构造一个3阶对称拉丁方, 其主对角元依次为$1,2,3$. (2) 当$n$为偶数, 证明不存在$n$阶对称拉丁方, 其主对角元依次为$1,2,\dots, n$.
+
+\stepcounter{probdes}
+\par \textbf{\theprobdes .} (\textbf{正交拉丁方的最大个数}) 设$n\ge 2$, $n$阶拉丁方$A_1,\dots, A_m$两两正交, $m$的最大值记为$g(n)$. 证明: (1) $g(2)=1$, $g(3)\ge 2$; (2*) $g(n)=1 \iff n=2 \lor n=6$; (3*) $g(n)\le n-1$; (4*) 设$p$是素数, $k$是正整数, $g(p^k)=p^k-1$.
+
+\stepcounter{probdes}
+\par \textbf{\theprobdes .} \cite{IC} 设$A=(a_{i,j})$是$n$阶幻方, 证明$B=(n^2+1-a_{i,j})$也是$n$阶幻方. 
+
+\stepcounter{probdes}
+\par \textbf{\theprobdes .} (\textbf{3阶幻方的唯一性}) 若将旋转、翻转后的幻方视为相同, 证明3阶幻方存在唯一. 
+
+\stepcounter{probdes}
+\par \textbf{\theprobdes .} (\textbf{偶数阶幻方的存在性}) (1)证明2阶幻方不存在; (2*)对偶数$n\ge 4$, $n$阶幻方均存在. 
+
+\stepcounter{probdes}
+\par \textbf{\theprobdes .} (\textbf{幻方体的存在性}) (1)当$n\le 4$, 证明$n$阶幻方体不存在; (2*)构造一个5阶幻方体. 
+
+\stepcounter{probdes}
+\par \textbf{\theprobdes .} \cite{MaP} 设$k$为正整数, $n>k$, 已知矩阵$A\in \mathbb{R}^{n\times n}$每行前$k$大元素之和均等于$r$, 每列前$k$大元素之和均等于$c$. 证明: (1) 当$k\le 2$, $r=c$. (2) 当$k=3$时, 不一定有$r=c$. 
+
+\stepcounter{probdes}
+\par \textbf{\theprobdes .} (\textbf{稳定婚姻问题}) 设有$n$位男士$m_1,\dots,m_n$和$n$位女士$w_1,\dots,w_n$, 矩阵$A=(a_{ij})$每行为$1,\dots,n$的排列, $a_{ij}$表示对$w_i$而言, $m_j$在男士中的好感度排序; 矩阵$B=(b_{ij})$每列为$1,\dots,n$的排列, $b_{ij}$表示对$m_j$而言, $w_i$在女士中的好感度排序. 考虑将男士和女士配对为$n$对夫妇的方式, 若存在$w_i,m_j$, 使得$w_i$对$m_j$的好感超过其丈夫, $m_j$对$w_i$的好感超过其妻子, 称这个配对方式为不稳定婚姻, (此时$(w_i,m_j)$称为一个不稳定对); 否则称为稳定婚姻. 
+\par (1) 证明: 对任意的好感度矩阵$A,B$, 延迟认可算法（算法\ref{alg:stable_marriage}, 又称Gale-Shapley算法）给出一个稳定婚姻. 
 
 \begin{algorithm}[ht!]
 \SetKwInOut{KIN}{输入}
@@ -161,32 +250,19 @@ $R_{ij} \leftarrow 0, 1\le i,j\le n$  ($R_{ij}$表示$w_i$是否已被$m_j$拒�
 }
 \Return $H_i, 1\le i\le n$.
 \end{algorithm}
-\stepcounter{probdes}
-\par \textbf{\theprobdes .} (\textbf{稳定室友问题}) 设有$2n$位女生$w_1,\dots,w_{2n}$, 矩阵$A=(a_{ij})$的对角线为0, 每行的非对角线元素为$1,\dots,2n-1$的排列, $a_{ij}$表示对$w_i$而言, $w_j$在其余$2n-1$人中的好感度排序. 考虑将女生配对为$n$对室友的方式, 若存在不是室友的$w_i,w_j$, 使得$w_i$对$w_j$的好感超过$w_i$的室友, $w_j$对$w_i$的好感超过$w_j$的室友, 称这个配对方式为不稳定的; 否则称为稳定的. 举例说明, 当$n\ge 2$, 对给定的好感度矩阵$A$, 不一定存在稳定的室友分配. 
+
+\par (2) 证明: 对特定男士或女士, 称一位异性是可行伴侣, 如果存在一个稳定婚姻使他们配对. 证明: 对于延迟认可算法给出的稳定婚姻中，若$w_i, m_j$配对，则$w_i$对$m_j$的好感度是$w_i$可行伴侣中最高的; $m_j$对$w_i$的好感度是$m_j$可行伴侣中最低的. (若算法改为男士向女士求婚，则结论相反. )
+
+\par (3) 构造好感度矩阵$A,B$, 使得稳定婚姻唯一. 
+
+\par (4) 当$A,B$取遍所有可能的好感度矩阵组合, 记稳定婚姻数量的最大值为$S(n)$. 证明: $S(n)\ge 2^{\lfloor \frac{n}{2}\rfloor}$. 
 
 \stepcounter{probdes}
-\par \textbf{\theprobdes .} (\textbf{拉丁方的存在性}) 对任意$n\ge 2$, 构造一个$n$阶拉丁方. 
+\par \textbf{\theprobdes .} (\textbf{稳定室友问题}) 设有$2n$位女生$w_1,\dots,w_{2n}$, 矩阵$A=(a_{ij})$的对角线为0, 每行的非对角线元素为$1,\dots,2n-1$的排列, $a_{ij}$表示对$w_i$而言, $w_j$在其余$2n-1$人中的好感度排序. 考虑将女生配对为$n$对室友的方式, 若存在不是室友的$w_i,w_j$, 使得$w_i$对$w_j$的好感超过$w_i$的室友, $w_j$对$w_i$的好感超过$w_j$的室友, 称这个配对方式为不稳定的; 否则称为稳定的. 
 
-\stepcounter{probdes}
-\par \textbf{\theprobdes .} \cite{IC} (1) 构造一个3阶对称拉丁方, 其主对角元依次为$1,2,3$. (2) 当$n$为偶数, 证明不存在$n$阶对称拉丁方, 其主对角元依次为$1,2,\dots, n$.
+(1) 构造反例说明, 当$n\ge 2$, 对给定的好感度矩阵$A$, 不一定存在稳定的室友分配. 
 
-\stepcounter{probdes}
-\par \textbf{\theprobdes .} (\textbf{正交拉丁方的最大个数}) 设$n\ge 2$, $n$阶拉丁方$A_1,\dots, A_m$两两正交, $m$的最大值记为$g(n)$. 证明: (1) $g(2)=1$, $g(3)\ge 2$; (2*) $g(n)=1 \iff n=2 \lor n=6$; (3*) $g(n)\le n-1$; (4*) 设$p$是素数, $k$是正整数, $g(p^k)=p^k-1$.
-
-\stepcounter{probdes}
-\par \textbf{\theprobdes .} \cite{IC} 设$A=(a_{i,j})$是$n$阶幻方, 证明$B=(n^2+1-a_{i,j})$也是$n$阶幻方. 
-
-\stepcounter{probdes}
-\par \textbf{\theprobdes .} (\textbf{3阶幻方的唯一性}) 若将旋转、翻转后的幻方视为相同, 证明3阶幻方存在唯一. 
-
-\stepcounter{probdes}
-\par \textbf{\theprobdes .} (\textbf{偶数阶幻方的存在性}) (1)证明2阶幻方不存在; (2*)对偶数$n\ge 4$, $n$阶幻方均存在. 
-
-\stepcounter{probdes}
-\par \textbf{\theprobdes .} (\textbf{幻方体的存在性}) (1)当$n\le 4$, 证明$n$阶幻方体不存在; (2*)构造一个5阶幻方体. 
-
-\stepcounter{probdes}
-\par \textbf{\theprobdes .} \cite{MaP} 设$k$为正整数, $n>k$, 已知矩阵$A\in \mathbb{R}^{n\times n}$每行前$k$大元素之和均等于$r$, 每列前$k$大元素之和均等于$c$. 证明: (1) 当$k\le 2$, $r=c$. (2) 当$k=3$时, 不一定有$r=c$. 
+(2) 当$A$取遍所有可能的好感度矩阵, 记稳定室友分配数量的最大值为$R(n)$. 证明: $S(n)\le R(n)\le S(2n)$, 其中$S(n)$为$n$位男士、$n$位女士之间稳定婚姻数量的最大值. 
 
 
 \section*{解答}
@@ -197,16 +273,7 @@ $R_{ij} \leftarrow 0, 1\le i,j\le n$  ($R_{ij}$表示$w_i$是否已被$m_j$拒�
 \par \textbf{\thesoldes .} (1) 任取一个相异代表系$(e_1,\dots,e_n)$. 若 $x\in \{e_1,\dots,e_n\}$ 则命题已成立. 若不然, $(x,e_2,\dots,e_n)$也为一个相异代表系. (2) 设$x_1,\dots,x_n\in X$两两不同, $A_1=\{x_1, x_2\}$, $A_2=\{x_1\}$; $A_i =\{x_i\}$, $i=3,\dots,n$. (3) 与定理\ref{thm:sdr_exists} 中情形(ii)的证明同理. 
 
 \stepcounter{soldes}
-\par \textbf{\thesoldes .} (1) 首先说明算法能够给出一种有效的配对. 每轮迭代结束时, 每位男士至多与一位女士配对, 因此若所有女士都已配对, 则配队结果是双射. 男士一旦配对不会回到未配对状态, 未配对的男士不曾拒绝过任何人, 因此若有未配对的女士, 必有未配对的男士作为可选求婚对象. 考虑女士求婚阶段结束后的$S=\sum_{i=1}^n a_{iH_i}$, 由于被拒绝的女士再次选择的男士排名必然低于上一位, $S$在每轮迭代严格单调递增, 因此算法在有限步内终止. 
-
-假设算法得到男士$A$与女士$a$配对, 男士$B$与女士$b$配对; 再设$b$喜欢$A$超过$B$. 断言$A$不可能喜欢$b$超过$a$. 事实上, $b$在求婚$B$之前必然求婚过$A$, 但被$A$拒绝, 表明$A$喜欢另一位求婚者超过$b$; 而$A$对最终妻子$a$的好感度不低于过程中的任何一位求婚者. 这证明算法得出的配对是稳定婚姻. 
-
-\par (2) 往证延迟认可算法中拒绝任一女士的男士都不是该女士的可行伴侣, 从而由延迟认可算法的过程知每位女士得到其好感度最高的可行伴侣. 对算法的迭代轮数$r$归纳. 当$r=1$时, 设女士$a$被男士$A$拒绝, 同时$A$选择了求婚者$b$, 则$a$对$A$、$b$对$A$的好感度同为最高. 若在某个稳定婚姻中$a$与$A$配对, 则$A$喜欢$b$超过$a$, $b$喜欢$A$也超过其伴侣, 与稳定婚姻矛盾. 假设$r$轮之内拒绝任一女士的男士都不是该女士的可行伴侣, 若第$r+1$轮中, 女士$a$被男士$A$拒绝, 同时$A$选择了求婚者$b$. 若在某个稳定婚姻中$a$与$A$配对, 则$A$喜欢$b$超过$a$, 而由归纳假设, $b$的好感度超过$A$的男士都不是$b$的可行伴侣, 因此$b$对其伴侣的好感度也低于$A$, 同样与稳定婚姻矛盾. 
-
-接下来证明延迟认可算法使每位男士得到其好感度最低的可行伴侣. 设延迟认可算法给出男士$A$与女士$a$配对; 而在某个稳定婚姻中$A$与女士$b$配对, 男士$B$与女士$a$配对, 同时$A$喜欢$a$超过$b$. 由于延迟认可算法使每位女士得到其好感度最高的可行伴侣, 知$a$喜欢$A$超过$B$, 这与稳定婚姻矛盾. 命题得证. 
-
-\stepcounter{soldes}
-\par \textbf{\thesoldes .} 当$n\ge 2$, 设$2n$位女生为$w_0, w_1,\dots,w_{2n-2}, v$, 除$v$外的所有人都将$v$排在最后一位; 且$w_0$将$w_1$排在第一位, $w_1$将$w_2$排在第一位, ..., $w_{2n-2}$将$w_0$排在第一位. 任给一个配对方案, 设$v$与$w_i$配对, 则$w_i$与$w_{(i-1)\mod 2n-1}$喜欢对方超过自己的室友. 
+\par \textbf{\thesoldes .} (1) 略. 
 
 \stepcounter{soldes}
 \par \textbf{\thesoldes .} 考虑如下构造,
@@ -215,7 +282,7 @@ $R_{ij} \leftarrow 0, 1\le i,j\le n$  ($R_{ij}$表示$w_i$是否已被$m_j$拒�
 1&2&3&\cdots&n-1&n\\
 n&1&2&\cdots&n-2&n-1\\
 n-1&n&1&\cdots&n-3&n-2\\
-\cdots&\cdots&\cdots&\cdots&\cdots&\cdots\\
+\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
 3&4&5&\cdots&1&2\\
 2&3&4&\cdots&n&1
 \end{array}\right]
@@ -233,7 +300,7 @@ n-1&n&1&\cdots&n-3&n-2\\
 (2) 考虑1出现的次数, 其在对角线上出现1次, 对角线之外出现偶数次, 总共出现奇数次, 与拉丁方的定义矛盾.
 
 \stepcounter{soldes}
-\par \textbf{\thesoldes .}  
+\par \textbf{\thesoldes .} 
 
 \stepcounter{soldes}
 \par \textbf{\thesoldes .} (1) \cite{IC} 2阶拉丁方只有两个:
@@ -291,4 +358,20 @@ n-1&n&1&\cdots&n-3&n-2\\
 4 & 7 & 0 & 9 \\
 \end{array}\right)
 \end{equation*}
-$k=3$时有$r=20$, $c=18$. 通过添加全0的行和列, 这一反例对任意$n\ge 4$都适用。
+$k=3$时有$r=20$, $c=18$. 通过添加全0的行和列, 这一反例对任意$n\ge 4$都适用. 
+
+\stepcounter{soldes}
+\par \textbf{\thesoldes .} (1) 首先说明算法能够给出一种有效的配对. 每轮迭代结束时, 每位男士至多与一位女士配对, 因此若所有女士都已配对, 则配队结果是双射. 男士一旦配对不会回到未配对状态, 未配对的男士不曾拒绝过任何人, 因此若有未配对的女士, 必有未配对的男士作为可选求婚对象. 考虑女士求婚阶段结束后的$S=\sum_{i=1}^n a_{iH_i}$, 由于被拒绝的女士再次选择的男士排名必然低于上一位, $S$在每轮迭代严格单调递增, 因此算法在有限步内终止. 
+
+假设算法得到男士$A$与女士$a$配对, 男士$B$与女士$b$配对; 再设$b$喜欢$A$超过$B$. 断言$A$不可能喜欢$b$超过$a$. 事实上, $b$在求婚$B$之前必然求婚过$A$, 但被$A$拒绝, 表明$A$喜欢另一位求婚者超过$b$; 而$A$对最终妻子$a$的好感度不低于过程中的任何一位求婚者. 这证明算法得出的配对是稳定婚姻. 
+
+\par (2) 往证延迟认可算法中拒绝任一女士的男士都不是该女士的可行伴侣, 从而由延迟认可算法的过程知每位女士得到其好感度最高的可行伴侣. 对算法的迭代轮数$r$归纳. 当$r=1$时, 设女士$a$被男士$A$拒绝, 同时$A$选择了求婚者$b$, 则$a$对$A$、$b$对$A$的好感度同为最高. 若在某个稳定婚姻中$a$与$A$配对, 则$A$喜欢$b$超过$a$, $b$喜欢$A$也超过其伴侣, $(b,A)$是不稳定对, 矛盾. 假设$r$轮之内拒绝任一女士的男士都不是该女士的可行伴侣, 若第$r+1$轮中, 女士$a$被男士$A$拒绝, 同时$A$选择了求婚者$b$. 若在某个稳定婚姻中$a$与$A$配对, 则$A$喜欢$b$超过$a$, 而由归纳假设, $b$的好感度超过$A$的男士都不是$b$的可行伴侣, 因此$b$对其伴侣的好感度也低于$A$, $(b,A)$是不稳定对, 同样与稳定婚姻矛盾. 
+
+接下来证明延迟认可算法使每位男士得到其好感度最低的可行伴侣. 设延迟认可算法给出男士$A$与女士$a$配对; 而在某个稳定婚姻中$A$与女士$b$配对, 男士$B$与女士$a$配对. 假设$A$喜欢$a$超过$b$. 由于延迟认可算法使每位女士得到其好感度最高的可行伴侣, 知$a$喜欢$A$超过$B$, $(a,A)$是不稳定对, 矛盾. 命题得证. 
+
+(3) 对每个$i=1,\dots,n$, 令$m_i$将$w_i$排在第一位, 同时$w_i$将$m_i$排在第一位, 其余排序任意. 此时每个人都得到好感度最高的异性, 因此是稳定婚姻. 同时, 任一不同的婚姻必将某对$m_i,w_i$分开, 不论他们与谁配对, 都构成不稳定对, 故稳定婚姻唯一. 
+
+(4)
+
+\stepcounter{soldes}
+\par \textbf{\thesoldes .} (1) 当$n\ge 2$, 设$2n$位女生为$w_0, w_1,\dots,w_{2n-2}, v$, 除$v$外的所有人都将$v$排在最后一位; 且$w_0$将$w_1$排在第一位, $w_1$将$w_2$排在第一位, ..., $w_{2n-2}$将$w_0$排在第一位. 任给一个配对方案, 设$v$与$w_i$配对, 则$w_i$与$w_{(i-1)\mod 2n-1}$喜欢对方超过自己的室友. 
