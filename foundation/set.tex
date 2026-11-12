@@ -775,7 +775,7 @@ Sets\\
 由于$2^w$是不可数序数, $\Omega=\{\alpha\in 2^w\vert \alpha\text{是可数序数}\}$, 因此$\Omega$存在. 我们证明$\Omega=\bigcup_{c\in \Omega} c$, 从而$\Omega$是序数. 事实上, 对任意$c\in \Omega$, $c$的元素也为可数序数, 故$\bigcup_{c\in \Omega} c \subseteq \Omega$; 对$\alpha\in \Omega$, $\alpha^+\in \Omega$也为可数序数, 故由$\alpha\in \alpha^+$, $\Omega \subseteq \bigcup_{c\in \Omega} c$. 
 \par 由序数不是自身的元素, $\Omega$不可数. 设$\beta$是不可数序数, 由$\beta \notin \Omega$知$\Omega \le \beta$, 因此$\Omega$是最小的不可数序数; 特别地, 当$\beta\sim \Omega$, $\Omega \le \beta$推出$\Omega$是基数. 设基数$\kappa$满足$\aleph_0\le \kappa <\aleph_1$, 则由$\kappa \in \aleph_1$知$\kappa$可数, 从而$\aleph_0=\kappa$. 
 \end{proof}
-上述命题表明$\aleph_1\le 2^{\aleph_0}$. 连续统假设(Continuum Hypothesis)断言$\aleph_1= 2^{\aleph_0}$, (等价地, $\aleph_0$与$2^{\aleph_0}$之间不存在其它基数). 已经证明, 连续统假设与ZFC公理系统独立. 
+上述命题表明$\aleph_1\le 2^{\aleph_0}$. 连续统假设(Continuum Hypothesis)断言$\aleph_1= 2^{\aleph_0}$; 等价地, $\aleph_0$与$2^{\aleph_0}$之间不存在其它基数.  
 
 \section{偏序集}
 
@@ -848,8 +848,6 @@ Sets\\
 称$\mathcal{T}$是塔. 易知$\mathcal{X}$是塔. 设$\mathcal{T}_0$是所有塔构成的集合的交, 则$\mathcal{T}_0$也是塔. 往证$\mathcal{T}_0$是链. 对$C\in \mathcal{T}_0$, 若$\forall A\in \mathcal{T}_0: A\subseteq C \lor C\subseteq A$, 则称$C$是可比的. 显然$\varnothing$是可比的. 设$C$是可比的, 记$\mathcal{U}_C=\{A\in \mathcal{T}_0\vert A\subseteq C \lor g(C)\subseteq A\}$, 则$\mathcal{U}_C$是塔. 事实上, (1) $\varnothing\in \mathcal{U}_C$; (2)若$A\in \mathcal{U}_C$, 分三种情况讨论: (i)$A\subset C$, 则$g(A)\subseteq C$或$C\subset g(A)$. 由于$g(A)-A$至多包含一个元素, 后一种情形是不可能的, 故$g(A)\subseteq C$. (ii)$A=C$, 则$g(C)=g(A)$. (iii) $g(C)\subseteq A$, 则由$A\subseteq g(A)$, $g(C)\subseteq g(A)$. 因此三种情况均有$g(A)\in \mathcal{U}_C$. (3) 若$\mathcal{C} \subseteq \mathcal{U}_C$是链, 首先$\bigcup_{A\in \mathcal{C}} A \in \mathcal{T}_0$; 若存在$A\in \mathcal{C}$, $g(C)\subseteq A$, 则$g(C)\subseteq \bigcup_{A\in \mathcal{C}} A$; 否则$\forall A\in \mathcal{C}$, $A\subseteq C$, 则$\bigcup_{A\in \mathcal{C}} A\subseteq C$. 故$\bigcup_{A\in \mathcal{C}} A \in \mathcal{U}_C$. 这证明了$\mathcal{U}_C$是塔. 由$\mathcal{T}_0$的定义, $\mathcal{T}_0\subseteq \mathcal{U}_C$; 又由于$\mathcal{U}_C\subseteq\mathcal{T}_0$, 得$\mathcal{T}_0=\mathcal{U}_C$, 即$\forall A\in \mathcal{T}_0$, $A\subseteq C \lor g(C)\subseteq A$. 而$A\subseteq C$蕴含$A\subseteq g(C)$, 这推出$g(C)$是可比的. 又由于$\mathcal{T}_0$中可比集合构成的链的并也是可比的, 知$\mathcal{T}_0$中可比集合的集合是塔, 从而是$\mathcal{T}_0$本身. 因此$\mathcal{T}_0$是链.
 \par 取$\bar{A}=\bigcup_{A\in \mathcal{T}_0} A$, 则$\bar{A}\in \mathcal{T}_0$, 进而$g(\bar{A})\in \mathcal{T}_0$, 因此有$g(\bar{A})\subseteq \bar{A}$. 又由于$\bar{A}\subseteq g(\bar{A})$, 故$g(\bar{A})=\bar{A}$. 证毕. 
 \end{proof}
-
-
 
 \section{良序集}
 

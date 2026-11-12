@@ -121,25 +121,79 @@ $\det A^{\mathrm{T}}A = (r-\lambda)^{v-1}(r+(v-1)\lambda)$. 由$k<v$, $r=\frac{\
 往证任一对不同元素$c_{ir}, c_{js}$恰包含在一个区组中. (i)若$i\neq j$, $r=s$, 则$\mathcal{B}_1$存在唯一的区组$\{a_i, a_j, a_k\}$同时包含$a_i,a_j$, 知$\{c_{ir}, c_{jr},c_{kr}\}$是包含$c_{ir}, c_{jr}$的唯一区组. (ii)若$i=j$, $r\neq s$, 则$\mathcal{B}_2$存在唯一的区组$\{b_r, b_s, b_t\}$同时包含$b_r,b_s$, 知$\{c_{ir}, c_{is},c_{it}\}$是包含$c_{ir}, c_{is}$的唯一区组. (iii)若$i\neq j$, $r\neq s$, 则$\mathcal{B}_1$存在唯一的区组$\{a_i, a_j, a_k\}$同时包含$a_i,a_j$, $\mathcal{B}_2$存在唯一的区组$\{b_r, b_s, b_t\}$同时包含$b_r,b_s$, 知$\{c_{ir}, c_{js},c_{kt}\}$是包含$c_{ir}, c_{js}$的唯一区组. 
 \end{proof}
 
-
-\section{典型问题}
-
-\subsection{拉丁方}
+\section{拉丁方}
 
 \begin{dfn}\textbf{拉丁方} Latin Square\\
-设整数$n\ge 2$, 若矩阵$A\in \mathbb{Z}^{n\times n}$中, 整数$1,2,\dots,n$在每行、每列恰好出现一次, 则称$A$为一个$n$阶拉丁方. 
+设$X$为有限集, $|X|=n$, 若矩阵$A\in X^{n\times n}$满足对任意$x\in X$, $x$在$A$的每行、每列恰好出现一次, 则称$A$为一个$n$阶拉丁方. 
 \end{dfn}
-\par 交换拉丁方的两行或两列仍然得到拉丁方. 
+
+\par 拉丁方的构造与$X$的元素无关. 如无特殊说明, 以下取$X=\{0,1,\dots,n-1\}$. 
+
+\par 交换拉丁方的两行(两列)仍然得到拉丁方. 
+
+\par 设$f:X\to X$是双射, 若$A=(a_{ij})$为拉丁方, $f(A)=(f(a_{ij}))$也为拉丁方. 因此任意拉丁方可变换为首行为升序排列的标准形式. 
+
+\begin{pro}\textbf{拉丁方的积}\\
+设$A$为$m$阶拉丁方, $B$为$n$阶拉丁方, 定义$A\otimes B$为一个$mn$阶矩阵, 其为$m\times m$分块矩阵, 对$0\le r,s \le m-1$, 行列顺序为$(r,s)$的$n\times n$块为
+\begin{equation*}
+(A[r,s], B) = \left[\begin{array}{cccc}
+(A[r,s], B[0,0]) & (A[r,s], B[0,1])&\cdots&(A[r,s], B[0,n-1])\\
+(A[r,s], B[1,0]) & (A[r,s], B[1,1])&\cdots&(A[r,s], B[1,n-1])\\
+\vdots&\vdots&\ddots&\vdots\\
+(A[r,s], B[n-1,0]) & (A[r,s], B[n-1,1])&\cdots&(A[r,s], B[n-1,n-1])\\
+\end{array}\right]
+\end{equation*}
+则$A\otimes B$为$mn$阶拉丁方, 称为拉丁方$A,B$的积. 
+\end{pro}
+将$A\otimes B$中的元素$(a,b)$改写为$an+b$, 可以使$A\otimes B$的$n$个元素变为$0,1,\dots,mn-1$. 
 
 \begin{dfn}\textbf{拉丁方的正交} Orthogonal Latin Squares\\
 设$A,B$为$n$阶拉丁方, 若
 \begin{equation}
-    \{(A[i,j],B[i,j])\vert 1\le i,j\le n\}=\{1,2,\dots,n\}^2
+    |\{(A[i,j],B[i,j])\vert 1\le i,j\le n\}|=n^2
 \end{equation}
-称$A,B$相互正交. 
+称$A,B$正交. 
 \end{dfn}
 
-\subsection{幻方}
+\begin{pro}\textbf{正交拉丁方的积正交}\\
+设$m,n\ge 2$, $A_1,A_2$是$m$阶正交拉丁方, $B_1,B_2$是$n$阶正交拉丁方, 则$A_1\otimes B_1$, $A_2\otimes B_2$是$mn$阶正交拉丁方.
+\label{pro:orthogonal_latin_square_product} 
+\end{pro}
+\begin{proof}
+考虑任意的$((i_1,j_1), (i_2,j_2))$, $0\le i_1,i_2\le m-1$, $0\le j_1,j_2\le n-1$. 由$A_1,A_2$正交, 存在唯一的$(r_1,c_1)$使得$A_1[r_1,c_1] = i_1$, $A_2[r_1,c_1] = i_2$; 由$B_1,B_2$正交, 存在唯一的$(r_2,c_2)$使得$B_1[r_2,c_2] = j_1$, $B_2[r_2,c_2] = j_2$. 因此$A_1\otimes B_1[r_1n+r_2, c_1n+c_2] = (i_1,j_1)$, $A_2\otimes B_2[r_1n+r_2, c_1n+c_2] = (i_2,j_2)$, 且$(r_1n+r_2, c_1n+c_2)$的选取唯一. 
+\end{proof}
+
+\begin{lem}\textbf{环上加法构造拉丁方}\\
+设$n$为正整数, $R$是$n$个元素的环, $R$的元素记为$a_0=0, a_1, \dots, a_{n-1}$. 任取$a_r\in R^\times$. 设矩阵$A[i,j] = a_ra_i+a_j$，$i,j \in \{0,1,\dots,n-1\}$, 则$A$是$n$阶拉丁方. 
+\label{lem:latin_square_modadd}
+\end{lem}
+\begin{proof}
+若$a_ra_{i}+a_j = a_ra_{i'}+a_j$, 由$a_r$可逆知$i_1=i_2$, 故每列是$R$的全排列. 显然每行也是$R$的全排列.
+\end{proof}
+
+\begin{pro}\textbf{正交拉丁方的最大个数}\\
+设$n\ge 2$, 记两两正交的$n$阶拉丁方的最大个数为$g(n)$, 则有:
+\begin{enumerate}
+\item $g(n)\le n-1$;
+\item 设$p$是素数, $k$为正整数, $g(p^k) = p^k-1$. 
+\item 设$m,n\ge 2$, $g(mn)\ge \min\{g(m),g(n)\}$. 
+\item 设$n$的素因数分解为$\prod_{i=1}^r p_i^{a_i}$, 则
+\begin{equation}
+    g(n) \ge \min \{p_i^{a_i}-1 \vert i=1,\dots, r\}
+\end{equation}
+\end{enumerate}
+%g(n)=1 \iff n=2 \lor n=6
+\end{pro}
+\begin{proof}
+(1) 设$L_1,\dots,L_m$为两两正交的$n$阶拉丁方. 对每个 $L_s$, 通过取 $\{0,1,\dots,n-1\}$ 的置换 $\sigma_s$ 作用于各元素, 将首行变为$0,1,\dots,n-1$. 变换后的拉丁方依然两两正交: 若$(\sigma_s(L_s[i,j]), \sigma_t(L_t[i,j]))=(\sigma_s(L_s[k,l]), \sigma_t(L_t[k,l]))$, 则$(L_s[i,j], L_t[i,j])=(L_s[k,l], L_t[k,l])$, 与$L_s,L_t$正交矛盾. 考虑$L_1,\dots,L_m$次行首列的元素, 其均不能为0, 且必须两两不同(对任意两个拉丁方, 数对$(0,0),(1,1),\dots,(n-1,n-1)$已在首行出现). 因此$m\le n-1$. 
+
+(2) 设$\mathbb{F}_{p^k}$为$n=p^k$个元素的有限域, 其中元素记为$a_0=0,a_1,\dots, a_{n-1}$. 对$r=1,\dots,p-1$, 令$L_r[i,j]=a_ra_i+a_j$, $i,j \in \{0,1,\dots,n-1\}$. 由引理\ref{lem:latin_square_modadd} 知$L_1,\dots,L_{n-1}$均为拉丁方. 
+任取$1\le r,s\le n-1$, 往证$(L_r[i,j], L_s[i,j])$各不相同. 反设存在$(i,j)\neq(k,l)$, 在$\mathbb{F}_{p^k}$中有$a_ra_i+a_j = a_ra_k+a_l$, $a_sa_i+a_j=a_sa_k+a_l$. 由拉丁方的性质, $i\neq k$, $j\neq l$. 故$a_r=a_s=(a_i-a_k)^{-1}(a_l-a_j)$, 矛盾. 
+
+(3) 是命题\ref{pro:orthogonal_latin_square_product} 的推论. (4) 是(2)(3)的推论. 
+\end{proof}
+
+\section{幻方}
 
 \begin{dfn}\textbf{幻方} Magic Square\\
 设整数$n\ge 2$, 若矩阵$A\in \mathbb{Z}^{n\times n}$中元素构成的集合为$\{1,2,\dots,n^2\}$, 且存在正整数$s_n$, 满足
@@ -185,6 +239,8 @@ $c\leftarrow k$\;
 则称$A$为一个$n$阶幻方体. $s_n=\frac{n(n^3+1)}{2}$称为幻和. 
 \end{dfn}
 
+\section*{阅读材料}
+$n$阶两两正交拉丁方的最大个数$g(n)$见\cite{OEIS} A001438. 著名的36军官问题即$g(6)=1$, 还已知$g(n)\ge 2$对$n\ge 7$成立. 
 
 \section*{问题}
 
@@ -198,13 +254,10 @@ $c\leftarrow k$\;
 \par \textbf{\theprobdes .} (\textbf{可解Steiner三元系}) 设$|X|=v$, 称Steiner三元系$(X, \mathcal{B})$是可解的, 如果存在集合分划$\mathcal{B}=\mathcal{B}_1 \cup \dots \cup \mathcal{B}_r$, 每个$\mathcal{B}_i$是$X$的集合分划. 证明: (1) 可解Steiner三元系存在的必要条件是$v\equiv 3 \mod 6$. (2*) 上述条件也是充分的. 
 
 \stepcounter{probdes}
-\par \textbf{\theprobdes .} (\textbf{拉丁方的存在性}) 对任意$n\ge 2$, 构造一个$n$阶拉丁方. 
+\par \textbf{\theprobdes .} 举例说明: 将两个正交拉丁方通过交换列的方式转化为首行升序排列的形式, 转化后的拉丁方不一定正交. 
 
 \stepcounter{probdes}
-\par \textbf{\theprobdes .} \cite{IC} (1) 构造一个3阶对称拉丁方, 其主对角元依次为$1,2,3$. (2) 当$n$为偶数, 证明不存在$n$阶对称拉丁方, 其主对角元依次为$1,2,\dots, n$.
-
-\stepcounter{probdes}
-\par \textbf{\theprobdes .} (\textbf{正交拉丁方的最大个数}) 设$n\ge 2$, $n$阶拉丁方$A_1,\dots, A_m$两两正交, $m$的最大值记为$g(n)$. 证明: (1) $g(2)=1$, $g(3)\ge 2$; (2*) $g(n)=1 \iff n=2 \lor n=6$; (3*) $g(n)\le n-1$; (4*) 设$p$是素数, $k$是正整数, $g(p^k)=p^k-1$.
+\par \textbf{\theprobdes .} \cite{IC} (1) 构造一个3阶对称拉丁方, 其主对角元依次为$0,1,2$. (2) 当$n$为偶数, 证明不存在$n$阶对称拉丁方, 其主对角元依次为$0,1,\dots, n-1$.
 
 \stepcounter{probdes}
 \par \textbf{\theprobdes .} \cite{IC} 设$A=(a_{i,j})$是$n$阶幻方, 证明$B=(n^2+1-a_{i,j})$也是$n$阶幻方. 
@@ -275,59 +328,40 @@ $R_{ij} \leftarrow 0, 1\le i,j\le n$  ($R_{ij}$表示$w_i$是否已被$m_j$拒�
 \stepcounter{soldes}
 \par \textbf{\thesoldes .} (1) 略. 
 
-\stepcounter{soldes}
-\par \textbf{\thesoldes .} 考虑如下构造,
+\stepcounter{soldes} 
+\par \textbf{\thesoldes .} 设$L,M$为原始拉丁方, $L',M'$为交换列后的拉丁方, 有如下反例:
 \begin{equation}
-\left[\begin{array}{cccccc}
-1&2&3&\cdots&n-1&n\\
-n&1&2&\cdots&n-2&n-1\\
-n-1&n&1&\cdots&n-3&n-2\\
-\vdots&\vdots&\vdots&\ddots&\vdots&\vdots\\
-3&4&5&\cdots&1&2\\
-2&3&4&\cdots&n&1
-\end{array}\right]
+L=L'=\left[\begin{array}{cccc}
+0&1&2&3\\
+1&0&3&2\\
+2&3&0&1\\
+3&2&1&0
+\end{array}\right], 
+M=\left[\begin{array}{cccc}
+3&2&0&1\\
+1&0&2&3\\
+2&3&1&0\\
+0&1&3&2
+\end{array}\right],
+M'=\left[\begin{array}{cccc}
+0&1&2&3\\
+2&3&0&1\\
+1&0&3&2\\
+3&2&1&0
+\end{array}\right],
 \end{equation}
+
 
 \stepcounter{soldes}
 \par \textbf{\thesoldes .} (1)
 \begin{equation}
 \left[\begin{array}{ccc}
-1&3&2\\
-3&2&1\\
-2&1&3
+0&2&1\\
+2&1&0\\
+1&0&2
 \end{array}\right]
 \end{equation}
-(2) 考虑1出现的次数, 其在对角线上出现1次, 对角线之外出现偶数次, 总共出现奇数次, 与拉丁方的定义矛盾.
-
-\stepcounter{soldes}
-\par \textbf{\thesoldes .} 
-
-\stepcounter{soldes}
-\par \textbf{\thesoldes .} (1) \cite{IC} 2阶拉丁方只有两个:
-\begin{equation}
-\left[\begin{array}{cc}
-1&2\\
-2&1
-\end{array}\right], 
-\left[\begin{array}{cc}
-2&1\\
-1&2
-\end{array}\right]
-\end{equation}
-它们不正交. 可构造两个正交的3阶拉丁方:
-\begin{equation}
-\left[\begin{array}{ccc}
-1&2&3\\
-3&1&2\\
-2&3&1
-\end{array}\right], 
-\left[\begin{array}{ccc}
-1&2&3\\
-2&3&1\\
-3&1&2
-\end{array}\right]
-\end{equation}
-\emph{注}: 参见\cite{OEIS} A001438.
+(2) 考虑0出现的次数, 其在对角线上出现0次, 对角线之外出现偶数次, 总共出现奇数次, 与拉丁方的定义矛盾.
 
 \stepcounter{soldes}
 \par \textbf{\thesoldes .} 对$B$的任一行、一列或一条对角线, 元素的求和为$n(n^2+1)-s_n=s_n$. 
