@@ -563,6 +563,35 @@ $m\times n$也写作$m\cdot n$或$mn$. 根据定义, $\forall m,n \in \mathbb{N}
 \end{proof}
 \par 上述命题表明自然数在$\le$关系下构成良序集, 因此超限归纳法(定理\ref{thm:transinduct})适用, 这也称为第二数学归纳法. 
 
+\begin{dfn} \textbf{多重集} Multiset\\
+设$X$是集合, 函数$m: X\to \mathbb{N}$, $S=(X,m)$称为$X$上的一个多重集. 对$x\in X$, $m(x)$称为$x$的重数. $\operatorname{supp}S=\{x\in X\vert m(x)\ge 1\}$称为$S$的支撑集. 
+\end{dfn}
+
+称多重集$S$为空, 如果$\operatorname{supp}S=\varnothing$. 为简便起见, 将$x\in \operatorname{supp}S$记作$x\in S$; $\operatorname{supp}S$中的元素称为$S$中的元素. 
+
+\begin{dfn} \textbf{多重集的子集} \\
+设$S=(X,m)$是多重集, 若多重集$T=(X,m')$满足$\forall x\in X: m'(x)\le m(x)$, 称$T$是$S$的一个子集. 
+\end{dfn}
+
+\begin{dfn} \textbf{多重集的运算} \\
+设$S=(X,m_S)$, $T=(X,m_T)$是多重集, 定义如下$X$上的多重集: 
+\begin{enumerate}
+\item 并集$S \cup T$: $\forall x \in X: m(x) = \max \{m_S(x), m_T(x)\}$; 
+\item 交集$S \cap T$: $\forall x \in X: m(x) = \min \{m_S(x), m_T(x)\}$; 
+\item 差集$S - T$: $\forall x \in X: m(x) = \max \{m_S(x)-m_T(x), 0\}$; 
+\end{enumerate}
+\end{dfn}
+
+
+\begin{dfn} \textbf{多重集的划分}\\
+设$S=(X,m)$是多重集, 若多重集$S_1=(X,m_1),\dots,S_k=(X, m_k)$满足
+\begin{enumerate}
+\item $\operatorname*{supp} S_i \neq \varnothing, i=1,\dots, k$;
+\item $\forall x\in X: \sum_{i=1}^k m_i(x) = m(x)$.
+\end{enumerate}
+则称$(S_1,\dots,S_k)$是多重集$S$的一个划分. 
+\end{dfn}
+
 \section{基数}
 
 \begin{dfn} \textbf{集合的势}\\

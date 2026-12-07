@@ -1,4 +1,127 @@
 
+\section{基本概念}
+
+\begin{dfn} \textbf{图} Graph, Vertex, Edge\\
+二元组$G=(V,E)$称为图, 如果$E$的每个元素是$V$的2元素子集. $V,E$分别称为图$G$的节点集和边集, $V$的元素称为节点, $E$的元素称为边. 
+\end{dfn}
+当$V$为有限集, 称$G$为有限图, $G$的阶为$|V|$; 否则称$G$为无限图. 
+
+设$G=(V,E)$, $x,y\in V$. 若$\{x,y\}\in E$, 称节点$x,y$邻接, 边$e=\{x,y\}$连接$x,y$; 节点$x$与边$e$关联. 
+
+有时只用$G$指代图, 图的顶点集、边集相应记为$V(G)$, $E(G)$. 
+
+\begin{dfn} \textbf{完全图} Complete Graph\\
+设$G=(V,E)$是图, 若对任意不同的$x,y\in V$, $\{x,y\}\in E$, 称$G$为完全图. $n$阶完全图记作$K_n$.
+\end{dfn}
+
+$|E(K_n)|=\binom{n}{2}$. 
+
+\begin{dfn} \textbf{多重图} Multigraph\\
+设$V$是集合, $R$为$V$的2元素子集的集合, 二元组$G=(V,E)$称为多重图, 如果$E$是$R$上的多重集. $V,E$分别称为多重图$G$的节点集和边集, $V$的元素称为节点, $E$的支撑集中的元素称为边. 
+\end{dfn}
+多重图是图的推广. 当边的重数最多为1时, 多重图等价于图. 
+
+\begin{dfn} \textbf{图节点的度} Degree\\
+设$G$为多重图, 节点$v\in V(G)$的度定义为
+\begin{equation}
+\deg(v) = \sum_{e\in E: v \in e} m(e)
+\end{equation}
+其中$m(e)$为边$e$的重数. 特别地, 当$G$为图, 
+\begin{equation}
+\deg(v) = |\{e\in E\vert v \in e\}|
+\end{equation}
+\end{dfn}
+
+设$G$为多重图, 则$\sum_{v\in V} \deg(v) = 2\sum_{e\in E} m(e)$. 特别地, 当$G$为图, $\sum_{v\in V} \deg(v) = 2|E|$. 因此度为奇数的节点有偶数个. 
+
+设$G=(V,E)$是$n$阶多重图, $v={v_1,\dots,v_n}$, 邻接矩阵$A$定义为$n$阶矩阵, 其中$A[i,j]=A[j,i]$取$\{v_i,v_j\}$在$E$中的重数. 此时$v_i$的度为$A$第$i$行的行和. 
+
+\begin{dfn} \textbf{图的同构} Isomorphism\\
+设$G=(V,E),G'=(V', E')$为多重图, 若存在双射$f: V \to V'$, 使得对任意不同的$x,y\in V$, $\{x,y\}$在$E$中的重数等于$\{f(x),f(y)\}$在$E'$中的重数, 称$G$与$G'$同构. 特别地, 当$G,G'$为图, $f$的条件为
+$\{x,y\} \in E \iff \{f(x),f(y)\} \in E'$.
+\end{dfn}
+
+\begin{dfn} \textbf{子图，生成子图，导出子图} Subgraph, Spanning Subgraph, Induced Subgraph\\
+设$G=(V,E),G'=(V', E')$为多重图, 若$V' \subseteq V$, 多重集$E'$是$E$的子集, 称$G'$是$G$的一个子图. 若$G$的子图$G'$满足$V'=V$, 称$G'$为生成子图. 若$G$的子图$G'$满足对任意不同的$x,y\in V'$, $\{x,y\}$在$E'$中的重数等于在$E$中的重数, 称$G'$为导出子图.
+\end{dfn}
+
+
+\begin{dfn} \textbf{有向图} Digraph\\
+二元组$G=(V,E)$称为有向图, 如果$E\subseteq V\times V$. $V,E$分别称为图$G$的节点集和边集, $V$的元素称为节点, $E$的元素称为边. 
+\end{dfn}
+
+
+\subsection{连通性}
+
+\begin{dfn} \textbf{途径，迹，路径，圈} Walk, Trace, Path, Cycle\\
+设$G=(V,E)$是多重图, $E$中的边构成的序列 $\{x_0,x_1\}, \{x_1,x_2\}, \dots, \{x_{l-1}, x_l\}$称为一条$x_0$到$x_l$的途径, $l$称为途径的长度, 简记为$x_0–x_1–\cdots–x_l$. 若$x_0=x_l$, 称途径是闭的. 若每条边在途径中出现的次数不超过其在$E$中的重数, 称该途径为一条迹. 若$x_0,x_1,\dots,x_l$两两不同或仅有$x_0=x_l$, 称该途径为一条路径; 其中$x_0=x_l$的情形称为圈. 
+\end{dfn}
+
+\begin{dfn} \textbf{连通性} Connectivity\\
+设$G=(V,E)$是多重图, 若对任意不同的节点$x,y\in V$, 存在连接$x,y$的路径, 称$G$是连通的. 
+\end{dfn}
+上述条件等价于“存在连接任两个节点的途径”. 事实上连接两个节点的途径中最短的一条必是路径. 
+
+在连通图$G$上, 对任意$x,y\in V$, 若$x\neq y$, 定义$d(x,y)$为连接$x,y$的最短路径长度; $d(x,x)=0$; 则$d$是$V$上的距离. 
+
+\begin{pro} \textbf{连通分支} Connected Component\\
+设$G=(V,E)$是多重图, 存在唯一的集合划分$V=\bigcup_{i=1}^k V_i$, 使得对任意$i=1,\dots,k$, 导出子图$G_i=(V_i, E_i)$是连通图; 且对任意$1\le i\neq j\le k$, $x\in V_i$, $y\in V_j$, 不存在连接$x,y$的路径. 称$G_1,\dots,G_k$为$G$的连通分支. 
+\end{pro}
+\begin{proof}
+定义$V$上的二元关系$\sim$如下: $x\sim y \iff x=y \lor $存在连接$x,y$的路径, 则$\sim$是等价关系. 为证存在性, 取$V_1,\dots,V_k$为所有等价类, 满足条件. 为证唯一性, 设$x\in V_i$, 则$V_i=\{y\in V\vert y\sim x\}$. 
+\end{proof}
+
+\subsection{树}
+
+\section{可遍历性}
+
+\subsection{Euler迹}
+
+\begin{dfn} \textbf{Euler迹} Eulerian Trail\\
+设$G=(V,E)$是多重图, $x_0–x_1–\cdots–x_l$为$G$上的一条迹. 若任一条边在途径中出现的次数等于其在$E$中的重数, 称该迹为一条Euler迹. 
+\end{dfn}
+
+\begin{lem} \textbf{构造包含给定边的闭迹}\\
+设$G=(V,E)$是多重图, 且每个节点的度为偶数, 则对任意$\{x,y\} \in E$, 存在一条包含$\{x,y\}$的闭迹. 
+\label{lem:closed_trail}
+\end{lem}
+\begin{proof}
+算法\ref{alg:closed_trail} 给出所求的闭迹. 只需说明当$x_l\neq x_0$时, 存在一条边$\{x_l, x_{l+1}\}$, 使其在$E(G)$中的重数大于在$E(T)$中的重数. 事实上, $G$中每个节点的度为偶数, 而$x_l$在$T$中的度为奇数. 
+\end{proof}
+
+\begin{algorithm}[ht!]
+\SetKwInOut{KIN}{输入}
+\SetKwInOut{KOUT}{输出}
+\caption{构造包含给定边的闭迹} 
+\label{alg:closed_trail}
+\KIN{多重图$G$, 其中每个节点的度为偶数; 起始边$\{x_0,x_1\}\in E(G)$}
+\KOUT{$G$上的闭迹$x_0–x_1–\cdots–x_l$}
+$l\leftarrow 1$\;
+迹$T\leftarrow x_0–x_1$\;
+\While{$x_l \neq x_0$}
+{
+    取一条边$\{x_l, x_{l+1}\}$, 满足其在$E(G)$中的重数大于在$E(T)$中的重数\;
+    $T\leftarrow x_0–x_1–\cdots–x_l–x_{l+1}$\;
+    $l\leftarrow l+1$\;
+}
+\Return $T$.
+\end{algorithm}
+
+\begin{thm} \textbf{Euler迹的存在性}\\
+设$G$是至少有一条边的连通多重图, 则$G$存在Euler迹当且仅当度为奇数的节点个数为0或2; $G$存在Euler闭迹当且仅当所有节点的度为偶数. 
+\end{thm}
+\begin{proof}
+必要性: 设$x_0–x_1–\cdots–x_l$是$G$上的Euler迹. 设$v$是不同于起终点$x_0,x_l$的任一节点, 其在迹中出现$k$次, 由于Euler迹包含了$G$的所有边（包括多重边），知$v$的度为$2k$. 若该Euler迹是闭迹, $x_0=x_l$的度也为偶数; 否则$x_0$与$x_l$度为奇数. 
+
+充分性: 先设所有节点的度为偶数. 任取一条边$e$, 由引理 \ref{lem:closed_trail}, 存在包含$e$的闭迹. 设包含$e$的最长闭迹为$T$, 断言该闭迹是Euler闭迹. 若不然, 记多重集$E'=E(G)-E(T)$, 则$E'$非空. 由$G$连通, $E'$存在一条边$e'$, 满足$e'$关联$V(T)$中的一个顶点$z$. 又由于$G'=(V(G), E')$仍满足每个节点的度为偶数, 由引理 \ref{lem:closed_trail}, 存在$G'$上包含$e'$的闭迹$T'$. $T$与$T'$可在$z$处拼接, 得到$G$上的一个更长的包含$e$的闭迹, 矛盾. 
+
+若恰好存在两个度为奇数的节点$u,v$, 在$G$中增加一条边$\{u,v\}$（若已存在, 则重数增加1）得到$G'$, 则$G'$所有顶点度为偶数, 故存在Euler闭迹, 从中去掉$\{u,v\}$边即得$G$的Euler迹, 其起终点分别为$u,v$. 
+\end{proof}
+
+\subsection{Hamilton路径}
+
+\section{极值图论}
+
 \section{Ramsey理论}
 
 \begin{thm} \textbf{图上的Ramsey定理}\\
@@ -34,7 +157,18 @@ Ramsey数$R(3,3)=6$.
 \begin{proof} 一方面, 由推论\ref{col:ramsey_ub} 知$R(3,3)\le 6$. 另一方面, 将$K_5$中一个长为5的圈染为一种颜色，补图染为另一种颜色，则不存在同色$K_3$, 故$R(3,3)\ge 6$. 
 \end{proof}
 
+\section{图的匹配与覆盖}
+
+\section{图的着色}
+
+\section{网络流}
+
+\section{平面图}
+
+
 \section*{文献注记}
+
+图论的概论见\cite{IC}. 标准教程见\cite{GT}.
 
 \par Ramsey数的已知上下界可在Stanisław Radziszowski的动态综述\footnote{Stanisław Radziszowski. Small Ramsey Numbers. The Electronic Journal of Combinatorics. doi: 10.37236/21}中找到. 
 
@@ -42,6 +176,12 @@ Ramsey数$R(3,3)=6$.
 \newcounter{probgraph} 
 
 \textbf{A组}
+
+\stepcounter{probgraph}
+\par \textbf{\theprobgraph .} \cite{IC} 将图中所有节点的度降序排列, 称为图的\textbf{度序列}. 构造两个不同构的图, 使其度序列相同. 
+
+\stepcounter{probgraph}
+\par \textbf{\theprobgraph .} \cite{IC} 设$G=(V,E)$是多重图, $x_0–x_1–\dots–x_m$是$G$上的一条迹. 证明存在迹上边构成的多重集的一个划分, 其中一个子集对应$x_0$到$x_m$的一条路径, 其余子集分别对应一个圈. 特别地, 闭迹可以划分为若干个圈.
 
 \stepcounter{probgraph}
 \par \textbf{\theprobgraph .} \cite{CGT} 设$n$阶简单图任一顶点的度不小于$\lfloor \frac{n}{2}\rfloor$, 证明任意两顶点或者有边相连, 或者有公共邻居; 且$\lfloor \frac{n}{2}\rfloor$不可改进. 
@@ -68,6 +208,15 @@ Ramsey数$R(3,3)=6$.
 \newcounter{solgraph} 
 
 \textbf{A组}
+
+\stepcounter{solgraph}
+\par \textbf{\thesolgraph .} 设$V=\{0,1,\dots,4\}$, 
+\[E_1=\{\{0,1\}, \{1,2\}, \{2,3\}, \{3,0\}, \{0,4\}\}\]
+\[E_2=\{\{0,1\}, \{1,2\}, \{2,0\}, \{0,3\}, \{3,4\}\}\]
+则$G_1=(V,E_1)$, $G_2=(V,E_2)$度序列均为3,2,2,2,1. 
+
+\stepcounter{solgraph}
+\par \textbf{\thesolgraph .} 对迹的长度$m$归纳. $m=1$时, $x_0\neq x_1$, 迹$x_0–x_1$是路径. 设命题对长度小于$m$的迹成立. 给定迹$x_0–x_1–\cdots–x_m$, 若其本身已是路径, 命题自动成立. 否则存在$0\le i<j\le m$, 且$i=0$与$j=m$不同时成立, $x_i=x_j$. 取一组$i,j$使得$j-i$最小. 此时$x_0–x_1–\cdots–x_i–x_{j+1}–x_m$的长度$m'$满足$1\le m'<m$, 适用归纳假设; $x_i–x_{i+1}–\cdots–x_j$是闭迹, 且除$i,j$外没有重复的节点（否则与$i,j$的选取矛盾）, 因而是圈. 
 
 \stepcounter{solgraph}
 \par \textbf{\thesolgraph .} 记$G=(V,E)$, 任取$v_1,v_2\in V$, 设$(v_1,v_2)\notin E$, 则$N(v_1)\cup N(v_2)\subseteq V-\{v_1,v_2\}$, 故$|N(v_1)\cup N(v_2)|\le n-2$. 若$N(v_1)\cap N(v_2)=\varnothing$, 则左边等于$|N(v_1)|+|N(v_2)|\ge 2\lfloor \frac{n}{2}\rfloor\ge n-1$, 矛盾. 另一方面, 令$t=\lfloor \frac{n}{2}\rfloor$, 两个顶点集合不相交的完全图$K_{t}$, $K_{n-t}$构成的图中顶点度不小于$t-1$, 但题中结论不成立.

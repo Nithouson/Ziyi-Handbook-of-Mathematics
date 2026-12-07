@@ -67,7 +67,7 @@ k+l &\le |E \cup A_{j_1} \cup \dots \cup A_{j_l}| = |E \cup (A_{j_1}-E) \cup \do
 满足$k=v$的平衡区组设计称为完全的, 否则称为不完全的. 不完全的平衡区组设计(balanced incomplete block design)简称BIBD. 
 
 \begin{dfn}\textbf{可解平衡区组设计} Resolvable Balanced Block Design\\
-设$(X,\mathcal{B})$是平衡区组设计, 若存在集合分划$\mathcal{B}=\mathcal{B}_1 \cup \dots \cup \mathcal{B}_r$, 每个$\mathcal{B}_i$是$X$的集合分划, 称$(X,\mathcal{B})$是可解的. 
+设$(X,\mathcal{B})$是平衡区组设计, 若存在集合划分$\mathcal{B}=\mathcal{B}_1 \cup \dots \cup \mathcal{B}_r$, 每个$\mathcal{B}_i$是$X$的集合划分, 称$(X,\mathcal{B})$是可解的. 
 \end{dfn}
 
 \begin{pro}\textbf{BIBD中元素出现次数相等}\\
@@ -197,6 +197,7 @@ $\det A^{\mathrm{T}}A = (r-\lambda)^{v-1}(r+(v-1)\lambda)$. 由$k<v$, $r=\frac{\
 (3) 是命题\ref{pro:orthogonal_latin_square_product} 的推论. (4) 是(2)(3)的推论. 
 \end{proof}
 
+
 \section{幻方}
 
 \begin{dfn}\textbf{幻方} Magic Square\\
@@ -244,6 +245,9 @@ $c\leftarrow k$\;
 \end{dfn}
 
 \section*{阅读材料}
+
+组合设计的概论见\cite{IC}. 
+
 $n$阶两两正交拉丁方的最大个数$g(n)$见\cite{OEIS} A001438. 著名的36军官问题即$g(6)=1$, 还已知$g(n)\ge 2$对$n\ge 7$成立. 
 
 \section*{问题}
@@ -268,6 +272,9 @@ $n$阶两两正交拉丁方的最大个数$g(n)$见\cite{OEIS} A001438. 著名�
 
 \stepcounter{probdes}
 \par \textbf{\theprobdes .} (\textbf{拉丁方的逐元素构造}) 设$X$为有限集, $|X|=n$, $m<n$, 若$L\in X^{n\times n}$中出现了$X$中的$m$个元素, 每种元素出现$n$次, 且占据的$n$个位置两两不同行、不同列，其余位置为空, 称$L$为一个指数为$m$的\textbf{半拉丁方}. 证明: 对任意的半拉丁方$L\in X^{n\times n}$, 可以补全空位置得到一个拉丁方. 
+
+\stepcounter{probdes}
+\par \textbf{\theprobdes .} \cite{IC} 设正整数$m<n$, $A$为$m\times n$拉丁矩形, 取$n$阶矩阵$B$使得$B[i,j]=k \iff A[k,j]=i$. 证明: $f: A\mapsto B$给出$m\times n$拉丁矩形集合到指数为$m$半拉丁方集合的双射. 
 
 \stepcounter{probdes}
 \par \textbf{\theprobdes .} (\textbf{正交拉丁方与可解BIBD}) 设正整数$n\ge 2$, 证明: 存在两两正交的$n-1$个$n$阶拉丁方, 当且仅当存在可解的2-$(n^2,n,1)$设计. 
@@ -385,6 +392,9 @@ k(n-m) = \sum_{l=1}^k |A_{i_l}| \le q (n-m)
 
 \stepcounter{soldes}
 \par \textbf{\thesoldes .} 设半拉丁方中已经出现的元素为$0,1,\dots,m-1$, $m=1,\dots,n-1$. 只需证明可以$L$中添加$n$个$m$, 得到指数为$m+1$的半拉丁方(或$m=n-1$时得到拉丁方). 对$i=0,1,\dots,n-1$, 记$L$第$i$行空位置的列号集合为$A_i$, 只需证$\mathcal{A}=(A_0,A_1,\dots,A_{n-1})$有相异代表系. 已知每个$|A_i|=n-m$, 且$\{0,1,\dots,n-1\}$中的每个元素出现在$\mathcal{A}$中的$n-m$个集合中. 与逐列构造拉丁方的情形同理可证相异代表系存在, 从而命题得证. 
+
+\stepcounter{soldes}
+\par \textbf{\thesoldes .} 由于$A$的每列元素不同, $B$的非空元素唯一确定. 显然$B$中$0,1,\dots,m-1$各出现$n$次. 若$B[i,j_1] = B[i,j_2]=k$, 则$A[k,j_1]=A[k,j_2]=i$, 由拉丁矩形的性质, $j_1=j_2$; 若$B[i_1,j] = B[i_2,j]=k$, 由$B$的取法知$i_1=i_2$. 因此$B$是半拉丁方. 反过来, 对给定的半拉丁方$B$, 取$m\times n$矩阵$A$使得$A[k,j]=i \iff B[i,j]=k$. 同理可验证$A$唯一确定, 且是$m\times n$拉丁矩形. 这两个映射显然互为逆映射. 
 
 \stepcounter{soldes}
 \par \textbf{\thesoldes .} 必要性: 设$n-1$个两两正交的拉丁方为$A_1,\dots,A_{n-1}$, 再定义$n$阶矩阵$R,S$使得$R[i,j]=i$, $S[i,j]=j$, $i,j=0,1,\dots,n-1$. 设$X=\{(i,j)|i,j=0,1,\dots,n-1\}$, 则$|X|=n^2$. 对$A_1,\dots,A_{n-1},R,S$, 取相同数所在的$n$个位置为一个区组, 则每个区组为$X$的一个$n$元子集, 区组个数为$n(n+1)$. 注意到拉丁方导出的区组中任两个位置不同行、不同列. 对任意两个位置$(i_1,j_1),(i_2,j_2)$, 若$i_1=i_2$或$j_1=j_2$, 则它们恰好出现在$R$或$S$的一个区组中. 否则, 它们至多出现在拉丁方导出的一个区组中. 若不然, 设$A_r[i_1,j_1]=A_r[i_2,j_2]=e$, $A_s[i_1,j_1]=A_s[i_2,j_2]=f$. 若$r=s$, 则$e=f$, 故可设$r\neq s$. 此时$(A_r[i_1,j_1],A_s[i_1,j_1])=(A_r[i_2,j_2],A_s[i_2,j_2])=(e,f)$, 与$A_r,A_s$正交矛盾. 综上所述, $X$的每个无序对至多出现在一个区组中. 而无序对个数$\frac{n^2(n^2-1)}{2}$恰好等于$n(n+1)$个$n$元素区组包含的元素对数. 因此$X$的每个无序对恰好出现在一个区组中. 设计的可解性是显然的. 
